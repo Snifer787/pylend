@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pylend | Register</title>
+    <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+        <h1>Create account 🚀</h1>
+        <p class="subtitle">Start your Python journey</p>
+
+        <form method="post" action="/register">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="abdullah_dev" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="switch">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

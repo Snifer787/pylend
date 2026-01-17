@@ -1,0 +1,10 @@
+version: "3.9"
+
+services:
+  pyland:
+    build: .
+    container_name: pyland_app
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pylend | Login</title>
+    <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+        <h1>Welcome back 👋</h1>
+        <p class="subtitle">Login to continue coding</p>
+
+        <form method="post" action="/login">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="switch">
+            Don’t have an account?
+            <a href="/register">Create one</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PyLand • Online Python IDE — PyCharm ruhida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header - PyCharm kabi qorong'i va sodda */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #2b2b2b;
+            border-bottom: 1px solid #3c3c3c;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar {
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #00ccff;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: #a9b1bd;
+            text-decoration: none;
+            margin-left: 32px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #00ccff;
+        }
+
+        .btn-primary {
+            background: #007acc;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #005f99;
+        }
+
+        /* Hero - "Code like in PyCharm — but in browser" */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1e1e2e 0%, #16213e 100%);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+
+        .hero h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(3.5rem, 8vw, 6.2rem);
+            font-weight: 700;
+            line-height: 0.92;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: #00ccff;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #a0b0c0;
+            margin-bottom: 48px;
+            max-width: 620px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin: 80px 0;
+        }
+
+        .feature-card {
+            flex: 1;
+            min-width: 280px;
+            background: #252526;
+            border: 1px solid #3c3c3c;
+            border-radius: 8px;
+            padding: 32px 28px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-card h3 {
+            color: #00ccff;
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+        }
+
+        /* PyCharm kabi kod misoli */
+        .code-preview {
+            background: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid #3a3a3a;
+        }
+
+        .code-header {
+            background: #323233;
+            padding: 10px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #858585;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .code-body {
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+
+        .keyword {
+            color: #c586c0;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+
+            .features {
+                flex-direction: column;
+            }
+        }
+
+        .nest {
+            text-decoration: none;
+
+            font-family: 'JetBrains Mono', monospace;
+
+
+            line-height: 0.92;
+            
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav class="navbar">
+            <a href="#" class="logo">PyLand</a>
+            <div style="width:500px;display: flex; align-items: center;justify-content: space-around">
+
+                <a class="nest" href="#">About</a>
+                <a class="nest" href="#">Tips</a>
+                <a class="nest" href="#">Docs</a>
+                <a class="nest" href="#">SIDE</a>
+                <a href="#" class="btn-primary">Login and start project</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Online Python IDE<span>.</span><br>PyCharm darajasida</h1>
+            <p class="hero-subtitle">
+                Kod yozing, debug qiling, loyihalarni boshqaring — hammasi brauzerda, o'rnatishsiz.
+                Intelligent autocompletion, refactoring, terminal va PyCharmga o'xshash tajriba.
+            </p>
+
+            <a href="#" class="btn-primary" style="font-size:1.2rem; padding:14px 36px;">Editorni ochish</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="features">
+        <div class="feature-card">
+            <h3>PyCharm kabi IntelliSense</h3>
+            <p>Kontekstli avto-tugallash, tip-xullari, tezkor dokumentatsiya va refactoring vositalari.</p>
+        </div>
+        <div class="feature-card">
+            <h3>To'liq loyiha tuzilmasi</h3>
+            <p>Fayllar, papkalar, virtual muhitlar — hammasini brauzerda boshqaring.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Integratsiyalangan Terminal & Debugger</h3>
+            <p>pip install, git, pytest va interaktiv debugging — hammasi bir joyda.</p>
+        </div>
+    </div>
+
+    <!-- PyCharm uslubidagi kod misoli -->
+    <div class="code-preview">
+        <div class="code-header">
+            <span>main.py</span>
+            <span>Python 3.11 • PyLand</span>
+        </div>
+        <pre class="code-body"><span class="comment"># FastAPI loyihasi — PyLandda</span>
+            <span class="keyword">Dunyodagi yagona pycharm dasturiga iqtisodlashtirilgan sayt!</span>
+            </pre>
+    </div>
+</div>
+</body>
+</html>

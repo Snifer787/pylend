@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PyLand IDE</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm/css/xterm.css">
+<script src="https://cdn.jsdelivr.net/npm/xterm/lib/xterm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.39.0/min/vs/loader.js"></script>
+
+<style>
+:root{
+    --bg:#1e1f22;
+    --panel:#2b2d30;
+    --panel2:#313335;
+    --border:#3c3f41;
+    --text:#c9c9c9;
+    --accent:#4aa3ff;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI}
+
+.app{height:100%;display:flex;flex-direction:column}
+
+/* ===== TOP BAR ===== */
+.topbar{
+    height:40px;
+    background:var(--panel);
+    display:flex;
+    align-items:center;
+    padding:0 10px;
+    border-bottom:1px solid var(--border);
+    gap:15px;
+    font-size:13px;
+}
+.badge{background:#3a3d41;padding:3px 6px;border-radius:4px}
+
+/* ===== BODY ===== */
+.body{flex:1;display:flex}
+
+/* LEFT TOOL ICON BAR */
+.tools{
+    width:46px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:8px;
+}
+.tool{
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    color:#aaa;
+    cursor:pointer;
+    border-radius:6px;
+}
+.tool:hover{background:#3c3f41;color:#fff}
+
+/* PROJECT TREE */
+.project{
+    width:270px;
+    background:var(--panel2);
+    border-right:1px solid var(--border);
+    padding:6px;
+    font-size:13px;
+}
+.project h4{margin:6px;font-weight:500}
+.tree li{
+    list-style:none;
+    padding:4px 6px;
+    cursor:pointer;
+}
+.tree li:hover{background:#3c3f41}
+.folder::before{content:"📁 "}
+.file::before{content:"📄 "}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column}
+
+/* TABS */
+.tabs{
+    height:32px;
+    background:var(--panel);
+    display:flex;
+    align-items:center;
+    padding-left:10px;
+    border-bottom:1px solid var(--border);
+}
+.tab{background:#1e1f22;padding:5px 12px;border-radius:6px 6px 0 0}
+
+/* EDITOR */
+#editor{flex:1}
+
+/* RUN CONSOLE */
+.console{
+    height:200px;
+    background:#111;
+    border-top:1px solid var(--border);
+}
+.console-header{
+    height:28px;
+    background:var(--panel);
+    display:flex;
+    align-items:center;
+    padding:0 10px;
+    gap:10px;
+    font-size:12px;
+}
+#terminal{height:170px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <span class="badge">PC</span>
+    <span>☰</span>
+    <span class="badge">SIDE3</span>
+    <span>Version control</span>
+    <span>⏴ ⏵</span>
+</div>
+
+<div class="body">
+
+<!-- TOOL ICON BAR -->
+<div class="tools">
+    <div class="tool" title="Run">▶</div>
+    <div class="tool" title="Project">📁</div>
+    <div class="tool" title="Terminal">💻</div>
+    <div class="tool" title="Debug">🐞</div>
+</div>
+
+<!-- PROJECT -->
+<div class="project">
+    <h4>Project</h4>
+    <ul class="tree">
+        <li class="folder">static</li>
+        <li class="folder">templates</li>
+        <li class="file">app.py</li>
+        <li class="file">requirements.txt</li>
+    </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <div class="tabs">
+        <div class="tab">index.html</div>
+    </div>
+
+    <div id="editor"></div>
+
+    <div class="console">
+        <div class="console-header">
+            <span>▶ Run</span>
+            <span class="badge">SIDE3</span>
+        </div>
+        <div id="terminal"></div>
+    </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const term = new Terminal();
+term.open(document.getElementById("terminal"));
+term.writeln("Debugger is active!");
+term.writeln("Running on http://127.0.0.1:5000");
+
+require.config({paths:{vs:"https://cdn.jsdelivr.net/npm/monaco-editor@0.39.0/min/vs"}});
+require(["vs/editor/editor.main"],()=>{
+    monaco.editor.create(document.getElementById("editor"),{
+        value:"print('Hello PyLand')",
+        language:"python",
+        theme:"vs-dark",
+        automaticLayout:true
+    });
+});
+function loadTree(){
+    fetch("/tree")
+        .then(r=>r.json())
+        .then(data=>{
+            const root=document.querySelector(".tree")
+            root.innerHTML=""
+            renderTree(data,root,"")
+        })
+}
+function renderTree(nodes,parent,path){
+    nodes.forEach(n=>{
+        const li=document.createElement("li")
+        li.textContent=n.name
+        li.dataset.path=path+"/"+n.name
+
+        if(n.type==="folder"){
+            li.className="folder"
+            li.onclick=e=>{
+                e.stopPropagation()
+                if(li.nextSibling) li.nextSibling.remove()
+                else{
+                    const ul=document.createElement("ul")
+                    renderTree(n.children,ul,li.dataset.path)
+                    parent.insertBefore(ul,li.nextSibling)
+                }
+            }
+        }else{
+            li.className="file"
+            li.onclick=()=>openFile(li.dataset.path)
+        }
+        parent.appendChild(li)
+    })
+}
+function openFile(path){
+    fetch("/open?path="+encodeURIComponent(path))
+        .then(r=>r.text())
+        .then(t=>editor.setValue(t))
+}
+function createFile(){
+    const name=prompt("File name")
+    fetch("/create_file",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({path:"",name})
+    }).then(loadTree)
+}
+function deleteItem(path){
+    fetch("/delete",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({path})
+    }).then(loadTree)
+}
+function runCode(){
+    fetch("/run",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({code:editor.getValue()})
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        term.clear()
+        d.output.split("\n").forEach(l=>term.writeln(l))
+    })
+}
+
+</script>
+</body>
+</html>
